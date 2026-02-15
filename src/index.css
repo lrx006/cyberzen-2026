@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 赛博禅宗 2026 — 统一色板 */
+:root {
+  --zen-green: #34d399;
+  --zen-green-dim: #10b981;
+  --zen-green-glow: #6ee7b7;
+  --zen-gold: #fbbf24;
+  --zen-gold-soft: #fcd34d;
+  --zen-purple: #a78bfa;
+  --zen-purple-soft: #c4b5fd;
+  --zen-bg: #0a0a0f;
+  --zen-overlay: rgba(15, 23, 42, 0.85);
+}
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', 'Share Tech Mono', ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  /* 防止 iOS Safari 双击缩放和长按菜单 */
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background-color: #0a0a0f;
+}
+
+/* GPU 加速：动画元素使用 transform */
+.gpu-layer {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* 尊重用户「减少动画」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
