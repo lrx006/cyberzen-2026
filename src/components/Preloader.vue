@@ -3,13 +3,19 @@ import { onMounted, ref } from 'vue'
 
 const emit = defineEmits(['done'])
 const visible = ref(true)
+const countdown = ref(3)
 
 onMounted(() => {
-  const t = setTimeout(() => {
+  const forceEnter = () => {
     visible.value = false
     emit('done')
-    clearTimeout(t)
-  }, 2200)
+  }
+  setTimeout(forceEnter, 3000)
+
+  const tick = setInterval(() => {
+    countdown.value -= 1
+    if (countdown.value <= 0) clearInterval(tick)
+  }, 1000)
 })
 </script>
 
@@ -37,6 +43,9 @@ onMounted(() => {
         <p class="text-center font-mono text-base tracking-[0.2em] text-zen-green/95">
           <span class="animate-pulse">正在连接马年星图</span>
           <span class="inline-block w-2 animate-pulse" style="animation-duration: 0.6s;">…</span>
+        </p>
+        <p class="font-mono text-xs text-white/50">
+          {{ countdown }} 秒后自动进入
         </p>
       </div>
     </div>
